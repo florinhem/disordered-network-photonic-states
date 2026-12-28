@@ -1,15 +1,7 @@
 import os
 import fdtd_sims
-import time
-import h5py
-import numpy as np
-import tidy3d as td
-import matplotlib.pyplot as plt
 import tidy3d.web as web
-from scipy.ndimage import gaussian_filter
 from pathlib import Path
-
-#C:\Users\HemmannF\OneDrive - Université de Fribourg\writing\paper_photonic_states\data\networks\structures\crystals
 
 ctn_load_path = (
     "data/networks/structures/crystals/ctn/"

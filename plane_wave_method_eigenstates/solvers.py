@@ -7,10 +7,8 @@ import numpy as np
 
 # import my modules
 import geometries
-import k_vectors
 import analysis
 import plotting_saving
-import matplotlib.pyplot as plt
 
 
 def solver(k_points, 
@@ -40,49 +38,6 @@ def solver(k_points,
         ms.init_params(p=mp.NO_PARITY, reset_fields=False)
 
     return ms
-
-
-def solve_disordered_network(
-        load_path,
-        save_path,
-        load_filename,
-        save_filename,
-        k_points,
-        network_index = 3.6, 
-        bond_radius = 0.26, 
-        supercell_edge_length=6.9282032302755105,
-        geometry_lattice=geometries.cub_geometry_lattice(),  
-        num_modes=350, 
-        resolution=10,
-        background_index=1,
-        mesh_size=3,
-        target_freq=0.0):
-    """ Solve a disordered network. This function will usually be called when
-    solving multiple disordered networks in parallel. """
-        
-    # get geometry
-    geometry = geometries.disordered_network(
-        load_path_filename=load_path+load_filename, 
-        network_index = network_index, 
-        bond_radius = bond_radius, 
-        supercell_edge_length=supercell_edge_length)
-
-    # get mode solver
-    ms = solver(k_points,
-                        geometry,
-                        geometry_lattice=geometry_lattice,
-                        num_modes=num_modes,
-                        resolution=resolution,
-                        background_index=background_index,
-                        mesh_size=mesh_size,
-                        target_freq=target_freq,
-                        init_params=False)
-    
-    ms.run()
-        
-    plotting_saving.save_freqs(ms, save_filename, save_path)
-        
-    return
 
 
 def solve_geometry_and_save_fields(k_points,
@@ -308,30 +263,3 @@ def solve_geometry_and_save_fields(k_points,
         
     return
 
-
-def solve_single_mode(k_point, 
-                      target_freq, 
-                      geometry,
-                      geometry_lattice,
-                      resolution=32,
-                      background_index=1,
-                      mesh_size=3):
-    """ Solve a single mode for a target frequency and k point. """
-        
-    # get mode solver
-    ms = solver([k_point],
-                geometry,
-                geometry_lattice=geometry_lattice,
-                num_modes=1,
-                resolution=resolution,
-                background_index=background_index,
-                mesh_size=mesh_size,
-                target_freq=target_freq,
-                init_params=False)
-    
-    # run solver
-    ms.run()
-
-    closest_mode = np.array(ms.all_freqs)[0,0]
-
-    return closest_mode

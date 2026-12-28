@@ -3,6 +3,9 @@ import solvers
 import geometries
 import k_vectors
 
+#C:\Users\HemmannF\OneDrive - Université de Fribourg\writing\paper_photonic_states\data\networks\structures\disordered
+#data/networks/structures/disordered
+
 
 data_path = "data/eigenstates_plane_wave_method/crystals/srs/"
 filename = "srs_n_3.6_bond_radius_0.4_60_bands_64_resolution"

@@ -1,21 +1,11 @@
 # Module to run FDTD simulations with Tidy3D
 
 # Import packages
-import os
 import numpy as np
-import matplotlib.pylab as plt
-import trimesh
 import h5py
 import networkx as nx
-import glob
 import tidy3d as td
 import tidy3d.web as web
-from tidy3d.plugins.resonance import ResonanceFinder
-from scipy.interpolate import interp1d
-import colour
-import matplotlib.colors as mcolors
-from scipy.ndimage import maximum_filter, minimum_filter
-
 
 
 def get_sim_box_size(supercell_edge_length, target_orientation=(1,0,0)):

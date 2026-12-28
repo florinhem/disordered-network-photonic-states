@@ -1,0 +1,28 @@
+# Font settings
+font.family:  DejaVu Sans
+font.size:    16.0
+
+# Axes (Equivalent to framestyle=:box)
+axes.spines.top:    True
+axes.spines.right:  True
+axes.linewidth:     1.2
+axes.grid:          False
+axes.labelsize:     16.0
+
+# Tick labels
+xtick.labelsize:    16.0
+ytick.labelsize:    16.0
+
+# Line settings
+lines.linewidth:    3.0
+
+# Legend settings
+legend.fontsize:    16.0
+legend.frameon:     True
+
+# Figure and DPI
+figure.dpi:         250
+savefig.dpi:        250
+
+# Margins (Adjusting for bottom_margin = 1mm)
+figure.subplot.bottom: 0.15
